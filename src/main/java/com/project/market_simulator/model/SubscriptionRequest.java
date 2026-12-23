@@ -21,4 +21,4 @@ public class SubscriptionRequest {
     public void setSymbols(List<String> symbols) {
         this.symbols = symbols;
     }
-}
+}   
