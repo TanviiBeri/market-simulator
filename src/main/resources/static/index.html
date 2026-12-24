@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticker Desk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ticker-tape" aria-label="Live ticker tape">
+        <div class="ticker-track" id="tickerTrack">
+            <span class="tape-item">Connecting to /market…</span>
+        </div>
+    </div>
+
+    <div class="page">
+        <header class="masthead">
+            <div>
+                <p class="eyebrow">NSE Equity Feed · Port 8080</p>
+                <h1>Ticker Desk</h1>
+            </div>
+            <div class="status-badge" id="connectionStatus">
+                <span class="dot offline" id="statusDot"></span>
+                <span id="statusText">Disconnected</span>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <main class="main-col">
+                <section class="controls-bar">
+                    <span class="section-label">Watchlist</span>
+                    <div class="symbol-toggles" id="symbolToggles"></div>
+                </section>
+
+                <section class="panel board-panel">
+                    <div class="panel-header">
+                        <h2>Market Board</h2>
+                        <span class="counter-pill" id="tickCounter">0 ticks</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Symbol</th>
+                                    <th>Trend</th>
+                                    <th class="num">Price (₹)</th>
+                                    <th class="num">Change</th>
+                                    <th class="num">Volume</th>
+                                    <th class="num">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marketTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="side-col">
+                <section class="metrics-grid">
+                    <div class="metric-card card-butter">
+                        <span class="metric-label">Sessions</span>
+                        <span class="metric-value" id="metricSessions">0</span>
+                    </div>
+                    <div class="metric-card card-mint">
+                        <span class="metric-label">Symbols</span>
+                        <span class="metric-value" id="metricSymbols">0</span>
+                    </div>
+                    <div class="metric-card card-peach">
+                        <span class="metric-label">Broadcasts</span>
+                        <span class="metric-value" id="metricTicks">0</span>
+                    </div>
+                    <div class="metric-card card-lavender">
+                        <span class="metric-label">Uptime</span>
+                        <span class="metric-value" id="metricUptime">0s</span>
+                    </div>
+                </section>
+
+                <section class="panel log-panel">
+                    <div class="panel-header">
+                        <h2>Activity</h2>
+                        <button class="btn-clear" id="clearLogBtn" type="button">Clear</button>
+                    </div>
+                    <ul class="event-log" id="eventLog"></ul>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

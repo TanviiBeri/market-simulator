@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+jmeter/*.jtl
+jmeter/report-*/
+
+jmeter.log
